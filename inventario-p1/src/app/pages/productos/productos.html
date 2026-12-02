@@ -13,8 +13,8 @@
 }
 
 @for (producto of visibles; track producto.id) {
-  <app-producto-tarjeta
-    [producto]="producto"
-    (editar)="irEditar($event)"
-    (borrar)="eliminar($event)" />
-}
+    <app-producto-tarjeta
+      [producto]="producto"
+      (editar)="irEditar($event)"
+      (borrar)="eliminar($event)" />
+  }

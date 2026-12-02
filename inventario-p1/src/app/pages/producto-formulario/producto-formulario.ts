@@ -39,9 +39,10 @@ export class ProductoFormulario {
 
   constructor() {
     if (this.editando) {
-      const producto = this.servicio.buscar(this.id);
-      if (producto) this.formulario.patchValue(producto);
-      else this.error = 'El producto no existe.';
+      this.servicio.buscar(this.id).subscribe({
+        next: (producto) => this.formulario.patchValue(producto),
+        error: () => (this.error = 'El producto no existe.')
+      });
     }
   }
 
@@ -51,8 +52,13 @@ export class ProductoFormulario {
       return;
     }
     const datos = this.formulario.getRawValue();
-    if (this.editando) this.servicio.actualizar(this.id, datos);
-    else this.servicio.crear(datos);
-    this.router.navigate(['/productos']);
+    const peticion = this.editando
+      ? this.servicio.actualizar(this.id, datos)
+      : this.servicio.crear(datos);
+
+    peticion.subscribe({
+      next: () => this.router.navigate(['/productos']),
+      error: () => (this.error = 'Error al guardar en el servidor.')
+    });
   }
 }

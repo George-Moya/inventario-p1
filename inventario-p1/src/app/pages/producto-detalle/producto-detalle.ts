@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ProductosService } from '../../services/productos';
+import { Producto } from '../../models/producto';
 
 @Component({
   selector: 'app-producto-detalle',
@@ -23,5 +24,12 @@ export class ProductoDetalle {
   private servicio = inject(ProductosService);
 
   id = Number(this.ruta.snapshot.paramMap.get('id'));
-  producto = this.servicio.buscar(this.id);
+  producto?: Producto;
+
+  constructor() {
+    this.servicio.buscar(this.id).subscribe({
+      next: (datos) => (this.producto = datos),
+      error: () => (this.producto = undefined)
+    });
+  }
 }
